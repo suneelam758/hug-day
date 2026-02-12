@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Hug Day 🤗</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fecfef);
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+.container{
+  max-width:650px;
+  animation:fadeIn 2s ease;
+}
+
+h1{
+  font-size:2.8em;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+img{
+  width:220px;
+  border-radius:15px;
+  margin:15px 0;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:white;
+  color:#ff4b7d;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+  opacity:0;
+  transition:1s;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-110vh); opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* hug emoji rain */
+.hug{
+  position:absolute;
+  top:-30px;
+  font-size:26px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0.9;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Hug Day 🤗</h1>
+
+  <!-- Hug GIF -->
+  <img src="https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif" alt="hug gif">
+
+  <p>
+    Sometimes words are not enough…  
+    but a hug can say everything.  
+    When I hold you close, it feels like  
+    every worry disappears, every fear fades,  
+    and suddenly the world feels peaceful again.  
+    Your hug is not just comfort…  
+    it feels like home. ❤️
+  </p>
+
+  <button onclick="sendHug()">Send a Hug 🤗</button>
+
+  <div class="result" id="result">
+    A warm hug just for you 🤗❤️
+  </div>
+</div>
+
+<script>
+function sendHug(){
+  document.getElementById("result").style.opacity="1";
+
+  // Hug emoji rain
+  for(let i=0;i<35;i++){
+    let hug=document.createElement("div");
+    hug.classList.add("hug");
+    hug.innerHTML="🤗";
+    hug.style.left=Math.random()*100+"vw";
+    hug.style.animationDuration=(Math.random()*3+2)+"s";
+    hug.style.fontSize=(Math.random()*20+20)+"px";
+    document.body.appendChild(hug);
+
+    setTimeout(()=>{hug.remove();},5000);
+  }
+}
+
+/* floating hearts background */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},6000);
+},500);
+</script>
+
+</body>
+</html>
